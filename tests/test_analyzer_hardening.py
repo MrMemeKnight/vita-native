@@ -40,8 +40,9 @@ def patched_tables():
 class AnalyzerHardeningTest(unittest.TestCase):
     def test_cache_limit_is_reduced(self):
         source = harden_analyzer(ANALYZER_FIXTURE)
-        self.assertIn("INSN_CACHE_MAX = 32768", source)
+        self.assertIn("INSN_CACHE_MAX = 4096", source)
         self.assertNotIn("INSN_CACHE_MAX = 131072", source)
+        self.assertNotIn("INSN_CACHE_MAX = 32768", source)
 
     def test_valid_module_table_is_read(self):
         data = bytearray(0x200)
