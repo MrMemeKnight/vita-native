@@ -324,7 +324,7 @@ def harden_analyzer(code):
     transformations exact so a dependency update cannot silently skip them.
     """
     cache_old = "INSN_CACHE_MAX = 131072   # Analyser.insn's memo bound (~0.55 GB)"
-    cache_new = "INSN_CACHE_MAX = 32768    # Keep the instruction memo near 128 MiB"
+    cache_new = "INSN_CACHE_MAX = 4096     # Keep the instruction memo near 16 MiB"
     if code.count(cache_old) != 1:
         raise ValueError("Review the pinned analyzer before changing its instruction-cache limit")
     code = code.replace(cache_old, cache_new)
