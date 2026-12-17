@@ -7,7 +7,7 @@ on:
       - 'tests/test_analyzer_hardening.py'
       - '.github/workflows/analyzer-hardening.yml'
   push:
-    branches: ['fix/analyzer-bounds-and-memory']
+    branches: ['develop/v0.15.0', 'fix/analyzer-bounds-and-memory']
 
 permissions:
   contents: read
